@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Kamlesh Jewellers – Chandkheda, Ahmedabad</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Tenor+Sans&family=DM+Sans:wght@200;300;400&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --gold:#b8922a;
+  --gold2:#d4a843;
+  --gold3:#f0d080;
+  --cream:#fdf8f0;
+  --dark:#140e04;
+  --deep:#1e1508;
+  --text:#2c2010;
+  --muted:#7a6a4a;
+  --border:rgba(184,146,42,0.18);
+}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden;}
+
+/* ─── CURSOR ─── */
+*{cursor:none!important;}
+.cursor{position:fixed;width:8px;height:8px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:9999;transition:transform .15s ease;mix-blend-mode:multiply;}
+.cursor-ring{position:fixed;width:36px;height:36px;border:1px solid var(--gold);border-radius:50%;pointer-events:none;z-index:9998;transition:all .08s ease;opacity:.5;}
+
+/* ─── NAV ─── */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;padding:1.4rem 3rem;display:flex;align-items:center;justify-content:space-between;transition:all .4s ease;}
+nav.scrolled{background:rgba(20,14,4,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:400;color:var(--gold3);letter-spacing:.08em;}
+.nav-links{display:flex;gap:2.5rem;list-style:none;}
+.nav-links a{font-family:'Tenor Sans',sans-serif;font-size:.65rem;letter-spacing:.25em;text-transform:uppercase;color:rgba(253,248,240,.5);text-decoration:none;transition:color .3s;}
+.nav-links a:hover{color:var(--gold3);}
+
+/* ─── HERO ─── */
+.hero{min-height:100vh;background:var(--dark);position:relative;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;align-items:stretch;}
+
+.hero-left{display:flex;flex-direction:column;justify-content:center;padding:8rem 4rem 4rem 5rem;position:relative;z-index:2;}
+.hero-right{position:relative;overflow:hidden;}
+.hero-right img{width:100%;height:100%;object-fit:cover;opacity:.75;filter:sepia(.3) saturate(1.2);}
+.hero-right::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,var(--dark) 0%,transparent 50%);}
+
+.hero-tag{font-family:'Tenor Sans',sans-serif;font-size:.6rem;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);margin-bottom:2rem;display:flex;align-items:center;gap:1rem;animation:fadeLeft 1s .2s both;}
+.hero-tag::before{content:'';width:30px;height:1px;background:var(--gold);}
+
+.hero-title{font-family:'Playfair Display',serif;font-weight:400;font-size:clamp(3.5rem,6vw,5.5rem);line-height:1.05;color:var(--cream);margin-bottom:.5rem;animation:fadeLeft 1s .35s both;}
+.hero-title span{font-style:italic;color:var(--gold2);display:block;}
+
+.hero-since{font-family:'Tenor Sans',sans-serif;font-size:.7rem;letter-spacing:.3em;color:var(--muted);margin:1.5rem 0 2.5rem;animation:fadeLeft 1s .45s both;}
+
+.hero-stats{display:flex;gap:2.5rem;margin-bottom:3rem;animation:fadeLeft 1s .55s both;}
+.stat-num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:400;color:var(--gold2);line-height:1;}
+.stat-label{font-family:'Tenor Sans',sans-serif;font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:.3rem;}
+
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;animation:fadeLeft 1s .65s both;}
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.85rem 1.8rem;font-family:'Tenor Sans',sans-serif;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;transition:all .3s ease;border:none;}
+.btn-gold{background:var(--gold);color:var(--dark);}
+.btn-gold:hover{background:var(--gold2);transform:translateY(-2px);}
+.btn-ghost{background:transparent;color:var(--gold3);border:1px solid rgba(212,168,67,.35);}
+.btn-ghost:hover{border-color:var(--gold2);color:var(--gold2);transform:translateY(-2px);}
+
+@keyframes fadeLeft{from{opacity:0;transform:translateX(-25px);}to{opacity:1;transform:none;}}
+
+.scroll-cue{position:absolute;bottom:2.5rem;left:5rem;display:flex;align-items:center;gap:1rem;color:var(--muted);font-family:'Tenor Sans',sans-serif;font-size:.55rem;letter-spacing:.3em;text-transform:uppercase;animation:fadeLeft 1s .9s both;}
+.scroll-line{width:50px;height:1px;background:linear-gradient(to right,var(--gold),transparent);animation:scrollPulse 2.5s ease infinite;}
+@keyframes scrollPulse{0%,100%{opacity:.3;width:30px}50%{opacity:1;width:50px}}
+
+/* ─── MARQUEE ─── */
+.marquee-wrap{background:var(--gold);overflow:hidden;padding:.6rem 0;}
+.marquee{display:flex;gap:0;white-space:nowrap;animation:marquee 18s linear infinite;}
+.marquee-item{font-family:'Tenor Sans',sans-serif;font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--dark);padding:0 2rem;}
+.marquee-dot{color:var(--dark);opacity:.4;}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ─── SECTION ─── */
+section{padding:7rem 2rem;}
+.container{max-width:1080px;margin:0 auto;}
+.sec-label{font-family:'Tenor Sans',sans-serif;font-size:.6rem;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;display:flex;align-items:center;gap:.8rem;}
+.sec-label::before{content:'';width:20px;height:1px;background:var(--gold);}
+.sec-title{font-family:'Playfair Display',serif;font-weight:400;font-size:clamp(2rem,4vw,3.2rem);line-height:1.1;color:var(--dark);margin-bottom:1.5rem;}
+.sec-title em{font-style:italic;color:var(--gold);}
+
+/* ─── ABOUT ─── */
+.about{background:var(--cream);}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center;}
+.about-body p{font-size:.95rem;font-weight:300;line-height:2;color:var(--muted);margin-bottom:1rem;}
+.about-facts{display:flex;flex-direction:column;gap:1px;margin-top:2rem;background:var(--border);}
+.fact{background:var(--cream);padding:1rem 1.5rem;display:flex;justify-content:space-between;align-items:center;}
+.fact-label{font-family:'Tenor Sans',sans-serif;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);}
+.fact-val{font-family:'Playfair Display',serif;font-size:1rem;color:var(--gold);}
+
+.about-visual{position:relative;}
+.img-stack{position:relative;height:520px;}
+.img-stack .img-main{position:absolute;top:0;left:0;width:80%;height:80%;object-fit:cover;filter:sepia(.15) saturate(1.1);}
+.img-stack .img-accent{position:absolute;bottom:0;right:0;width:55%;height:55%;object-fit:cover;border:5px solid var(--cream);filter:sepia(.2) saturate(1.1);}
+.img-stack .img-badge{position:absolute;top:50%;left:65%;transform:translate(-50%,-50%);background:var(--gold);color:var(--dark);padding:1.2rem;text-align:center;z-index:3;}
+.img-badge-num{font-family:'Playfair Display',serif;font-size:2rem;line-height:1;}
+.img-badge-label{font-family:'Tenor Sans',sans-serif;font-size:.5rem;letter-spacing:.2em;text-transform:uppercase;margin-top:.2rem;}
+
+/* ─── GALLERY ─── */
+.gallery{background:var(--deep);}
+.gallery .sec-title{color:var(--cream);}
+.gallery-grid{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:auto auto;gap:3px;margin-top:3rem;}
+.gallery-item{overflow:hidden;position:relative;}
+.gallery-item.tall{grid-row:span 2;}
+.gallery-item img{width:100%;height:100%;min-height:220px;object-fit:cover;transition:transform .6s ease;filter:sepia(.2) saturate(1.1);}
+.gallery-item:hover img{transform:scale(1.05);}
+.gallery-item::after{content:attr(data-label);position:absolute;bottom:0;left:0;right:0;padding:.8rem 1rem;background:linear-gradient(transparent,rgba(20,14,4,.8));font-family:'Tenor Sans',sans-serif;font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold3);}
+
+/* ─── TESTIMONIALS ─── */
+.testimonials{background:var(--cream);}
+.reviews-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:3rem;flex-wrap:wrap;gap:1rem;}
+.reviews-score{text-align:right;}
+.score-big{font-family:'Playfair Display',serif;font-size:4.5rem;font-weight:400;color:var(--gold);line-height:1;}
+.score-stars{color:var(--gold2);font-size:1rem;letter-spacing:.1em;margin:.3rem 0;}
+.score-count{font-family:'Tenor Sans',sans-serif;font-size:.6rem;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;}
+
+.reviews-slider{position:relative;overflow:hidden;}
+.reviews-track{display:flex;gap:1.5rem;transition:transform .6s cubic-bezier(.25,.46,.45,.94);}
+.review-card{flex:0 0 calc(33.33% - 1rem);border:1px solid var(--border);padding:2rem;background:#fff;position:relative;}
+.review-card::before{content:'\201C';font-family:'Playfair Display',serif;font-size:6rem;color:var(--gold3);position:absolute;top:-.8rem;left:1.2rem;line-height:1;opacity:.25;}
+.review-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.2rem;}
+.reviewer-name{font-family:'Playfair Display',serif;font-size:1rem;color:var(--dark);}
+.review-date{font-family:'Tenor Sans',sans-serif;font-size:.55rem;letter-spacing:.15em;color:var(--muted);text-transform:uppercase;}
+.review-stars{color:var(--gold2);font-size:.85rem;margin-bottom:.8rem;}
+.review-text{font-size:.88rem;font-weight:300;line-height:1.85;color:var(--muted);}
+.review-source{margin-top:1rem;display:flex;align-items:center;gap:.5rem;font-family:'Tenor Sans',sans-serif;font-size:.55rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);}
+.google-dot{width:8px;height:8px;border-radius:50%;background:#4285F4;display:inline-block;}
+
+.slider-controls{display:flex;gap:1rem;margin-top:2rem;justify-content:center;}
+.slider-btn{width:44px;height:44px;border:1px solid var(--border);background:transparent;display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:var(--gold);transition:all .3s;cursor:none!important;}
+.slider-btn:hover{background:var(--gold);color:var(--dark);}
+
+/* ─── CONTACT ─── */
+.contact{background:var(--dark);}
+.contact .sec-title{color:var(--cream);}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;margin-top:3rem;}
+.contact-block{margin-bottom:2.2rem;}
+.contact-tag{font-family:'Tenor Sans',sans-serif;font-size:.55rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem;}
+.contact-val{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--cream);font-weight:400;}
+.contact-val a{color:var(--gold3);text-decoration:none;transition:color .3s;}
+.contact-val a:hover{color:var(--gold2);}
+.contact-sub{font-size:.8rem;font-weight:300;color:var(--muted);margin-top:.2rem;}
+
+.map-box{width:100%;height:280px;border:1px solid var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;background:rgba(255,255,255,.02);}
+.map-icon{font-size:2.5rem;opacity:.6;}
+.map-text{font-family:'Tenor Sans',sans-serif;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);}
+
+.wa-btn{display:inline-flex;align-items:center;gap:.8rem;background:#25D366;color:#fff;padding:1rem 2rem;font-family:'Tenor Sans',sans-serif;font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;margin-top:1.5rem;transition:all .3s;}
+.wa-btn:hover{background:#1aad54;transform:translateY(-2px);}
+
+/* ─── FOOTER ─── */
+footer{background:#0a0700;padding:3rem 2rem;text-align:center;border-top:1px solid var(--border);}
+.footer-logo{font-family:'Playfair Display',serif;font-size:2rem;font-weight:400;color:var(--gold2);letter-spacing:.1em;margin-bottom:.5rem;}
+.footer-sub{font-family:'Tenor Sans',sans-serif;font-size:.6rem;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);margin-bottom:1.5rem;}
+.footer-links{display:flex;gap:2rem;justify-content:center;margin-bottom:1.5rem;}
+.footer-links a{font-family:'Tenor Sans',sans-serif;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .3s;}
+.footer-links a:hover{color:var(--gold);}
+.footer-copy{font-size:.7rem;color:rgba(122,106,74,.4);}
+
+/* ─── REVEAL ─── */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.visible{opacity:1;transform:none;}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;}
+  .hero-right{display:none;}
+  .hero-left{padding:7rem 2rem 4rem;}
+  .about-grid,.contact-grid{grid-template-columns:1fr;gap:2.5rem;}
+  .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto;}
+  .gallery-item.tall{grid-row:span 1;}
+  .review-card{flex:0 0 calc(90% - 1rem);}
+  nav{padding:1.2rem 1.5rem;}
+  .nav-links{display:none;}
+  .img-stack{height:340px;}
+  .cursor,.cursor-ring{display:none;}
+  *{cursor:auto!important;}
+}
+</style>
+</head>
+<body>
+
+<!-- CUSTOM CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-logo">Kamlesh Jewellers</div>
+  <ul class="nav-links">
+    <li><a href="#about">Our Story</a></li>
+    <li><a href="#gallery">Collections</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact">Visit Us</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-tag">Est. 1988 · Chandkheda, Ahmedabad</p>
+    <h1 class="hero-title">Kamlesh<span>Jewellers</span></h1>
+    <p class="hero-since">SINCE 1988 &nbsp;·&nbsp; 37 YEARS OF TRUST</p>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">4.9★</div>
+        <div class="stat-label">Google Rating</div>
+      </div>
+      <div>
+        <div class="stat-num">2,477</div>
+        <div class="stat-label">Happy Reviews</div>
+      </div>
+      <div>
+        <div class="stat-num">91.6</div>
+        <div class="stat-label">Hallmark Gold</div>
+      </div>
+    </div>
+    <div class="hero-btns">
+      <a href="#contact" class="btn btn-gold">Visit Showroom →</a>
+      <a href="https://wa.me/919375166133?text=Hello%2C+I+want+to+know+more+about+your+jewellery" class="btn btn-ghost" target="_blank">💬 WhatsApp Us</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?w=900&q=80" alt="Gold Jewellery"/>
+  </div>
+  <div class="scroll-cue"><div class="scroll-line"></div> Scroll to explore</div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee">
+    <span class="marquee-item">Gold Jewellery</span><span class="marquee-dot">◆</span>
+    <span class="marquee-item">Diamond Sets</span><span class="marquee-dot">◆</span>
+    <span class="marquee-item">Bridal Collections</span><span class="marquee-dot">◆</span>
+    <span class="marquee-item">Silver Articles</span><span class="marquee-dot">◆</span>
+    <span class="marquee-item">Mangalsutra</span><span class="marquee-dot">◆</span>
+    <span class="marquee-item">Custom Orders</span><span class="marquee-dot">◆</span>
+    <span class="marquee-item">91.6 BIS Hallmark</span><span class="marquee-dot">◆</span>
+    <span class="marquee-item">Old Gold Buyback</span><span class="marquee-dot">◆</span>
+    <!-- repeat for seamless loop -->
+    <span class="marquee-item">Gold Jewellery</span><span class="marquee-dot">◆</span>
+    <span class="marquee-item">Diamond Sets</span><span class="marquee-dot">◆</span>
+    <span class="marquee-item">Bridal Collections</span><span class="marquee-dot">◆</span>
+    <span class="marquee-item">Silver Articles</span><span class="marquee-dot">◆</span>
+    <span class="marquee-item">Mangalsutra</span><span class="marquee-dot">◆</span>
+    <span class="marquee-item">Custom Orders</span><span class="marquee-dot">◆</span>
+    <span class="marquee-item">91.6 BIS Hallmark</span><span class="marquee-dot">◆</span>
+    <span class="marquee-item">Old Gold Buyback</span><span class="marquee-dot">◆</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about reveal" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-body">
+        <p class="sec-label">Our Story</p>
+        <h2 class="sec-title">Biggest Jewellery<br>Showroom in <em>Chandkheda</em></h2>
+        <p>Since 1988, Kamlesh Jewellers has been the most trusted name in Chandkheda — known for its exceptional craftsmanship, purity of gold, and the kind of warm, family service that keeps generations of customers returning.</p>
+        <p>We specialise in 91.6 BIS Hallmarked gold jewellery, certified diamond sets, and silver articles — all at transparent, fixed rates with no hidden charges.</p>
+        <p>Whether it's a wedding, a festive occasion, or a personal milestone — we have a piece made just for that moment.</p>
+        <div class="about-facts">
+          <div class="fact"><span class="fact-label">Established</span><span class="fact-val">1988</span></div>
+          <div class="fact"><span class="fact-label">Gold Purity</span><span class="fact-val">91.6 BIS Hallmark</span></div>
+          <div class="fact"><span class="fact-label">Location</span><span class="fact-val">Chandkheda, Ahmedabad</span></div>
+          <div class="fact"><span class="fact-label">Specialty</span><span class="fact-val">Gold · Diamond · Silver</span></div>
+          <div class="fact"><span class="fact-label">Old Gold Buyback</span><span class="fact-val">Yes — Best Rates</span></div>
+        </div>
+      </div>
+      <div class="about-visual">
+        <div class="img-stack">
+          <img class="img-main" src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=600&q=80" alt="Gold jewellery collection"/>
+          <img class="img-accent" src="https://images.unsplash.com/photo-1601121141461-9d6647bef0a0?w=400&q=80" alt="Diamond rings"/>
+          <div class="img-badge">
+            <div class="img-badge-num">37</div>
+            <div class="img-badge-label">Years of<br>Trust</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery reveal" id="gallery">
+  <div class="container">
+    <p class="sec-label" style="color:var(--gold)">Our Collections</p>
+    <h2 class="sec-title" style="color:var(--cream)">Crafted for <em>Every Moment</em></h2>
+  </div>
+  <div style="max-width:1080px;margin:0 auto;padding:0 2rem;">
+    <div class="gallery-grid">
+      <div class="gallery-item tall" data-label="Bridal Gold Sets">
+        <img src="https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?w=700&q=80" alt="Bridal jewellery"/>
+      </div>
+      <div class="gallery-item" data-label="Diamond Collection">
+        <img src="https://images.unsplash.com/photo-1611085583191-a3b181a88552?w=400&q=80" alt="Diamond jewellery"/>
+      </div>
+      <div class="gallery-item" data-label="Gold Necklaces">
+        <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=400&q=80" alt="Gold necklace"/>
+      </div>
+      <div class="gallery-item" data-label="Silver Articles">
+        <img src="https://images.unsplash.com/photo-1598560917505-59a3ad559071?w=400&q=80" alt="Silver jewellery"/>
+      </div>
+      <div class="gallery-item" data-label="Rings & Bangles">
+        <img src="https://images.unsplash.com/photo-1601121141461-9d6647bef0a0?w=400&q=80" alt="Rings and bangles"/>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials reveal" id="testimonials">
+  <div class="container">
+    <div class="reviews-header">
+      <div>
+        <p class="sec-label">Customer Reviews</p>
+        <h2 class="sec-title">What Our<br><em>Customers Say</em></h2>
+      </div>
+      <div class="reviews-score">
+        <div class="score-big">4.9</div>
+        <div class="score-stars">★★★★★</div>
+        <div class="score-count">2,477 Google Reviews</div>
+      </div>
+    </div>
+
+    <div class="reviews-slider">
+      <div class="reviews-track" id="reviewsTrack">
+
+        <div class="review-card">
+          <div class="review-top">
+            <div class="reviewer-name">Krishna M.</div>
+            <div class="review-date">5 months ago</div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">I am fully satisfied with all services and good behaviour of all members. Staff behaviour very good and services are best as compared to others. Fast order delivery and reasonable rates with low making charges. Thanks to Kamlesh Jewellers for the best service!</p>
+          <div class="review-source"><span class="google-dot"></span> Verified Google Review</div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-top">
+            <div class="reviewer-name">Bharti C.</div>
+            <div class="review-date">3 months ago</div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">It was great to visit the shop — did not expect such a vast variety of gold jewellery. Best shop in Chandkheda. Staff was very keen and mannered. All over a very good experience. One should definitely visit this shop.</p>
+          <div class="review-source"><span class="google-dot"></span> Verified Google Review</div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-top">
+            <div class="reviewer-name">Roshni P.</div>
+            <div class="review-date">5 months ago</div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Awesome place to buy designer gold and silver jewellery. Amazing staff, pleasant ambience — a fixed-rate jewellery store that is completely transparent about their rates and purity of ornament. Highly recommended!</p>
+          <div class="review-source"><span class="google-dot"></span> Verified Google Review</div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-top">
+            <div class="reviewer-name">Viral D.</div>
+            <div class="review-date">6 months ago</div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Staff is very supportive and collection is also very good. Overall it was a great experience shopping here. Will definitely recommend to friends and family for any jewellery needs.</p>
+          <div class="review-source"><span class="google-dot"></span> Verified Google Review</div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-top">
+            <div class="reviewer-name">Sanjay D.</div>
+            <div class="review-date">4 months ago</div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Thank you for great customer service and showing great updated varieties. Great location and wide selection. Arohi was especially helpful in guiding us to the right pieces for our occasion.</p>
+          <div class="review-source"><span class="google-dot"></span> Verified Google Review</div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-top">
+            <div class="reviewer-name">Steffy C.</div>
+            <div class="review-date">2 months ago</div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">Such kind staff and good behaviour from everyone at the showroom. We will definitely visit again for our next purchase. The variety and quality are unmatched in Chandkheda.</p>
+          <div class="review-source"><span class="google-dot"></span> Verified Google Review</div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="slider-controls">
+      <button class="slider-btn" id="prevBtn">←</button>
+      <button class="slider-btn" id="nextBtn">→</button>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact reveal" id="contact">
+  <div class="container">
+    <p class="sec-label">Find Us</p>
+    <h2 class="sec-title">Visit Our <em>Showroom</em></h2>
+    <div class="contact-grid">
+      <div>
+        <div class="contact-block">
+          <div class="contact-tag">Address</div>
+          <div class="contact-val">Shop No. D-75, Chandannagar Society<br>IOC Road, Bhakti Nagar<br>Chandkheda, Ahmedabad – 382424</div>
+          <div class="contact-sub">Near Nakshtra Complex, Opposite Anand Bhumi</div>
+        </div>
+        <div class="contact-block">
+          <div class="contact-tag">Phone</div>
+          <div class="contact-val"><a href="tel:+919375166133">093751 66133</a></div>
+          <div class="contact-sub">Mon–Sun · Open until 8:30 PM</div>
+        </div>
+        <div class="contact-block">
+          <div class="contact-tag">Hours</div>
+          <div class="contact-val">Monday – Sunday</div>
+          <div class="contact-sub">10:00 AM – 8:30 PM</div>
+        </div>
+        <a href="https://wa.me/919375166133?text=Hello%2C+I+would+like+to+enquire+about+your+jewellery+collection." class="wa-btn" target="_blank">
+          💬 Chat on WhatsApp
+        </a>
+        <br/><br/>
+        <a href="https://maps.google.com/?q=Kamlesh+Jewellers+Chandkheda+Ahmedabad" target="_blank" class="btn btn-ghost" style="display:inline-flex;">Open in Google Maps →</a>
+      </div>
+      <div>
+        <div class="map-box">
+          <div class="map-icon">📍</div>
+          <div class="map-text">D-75, Chandannagar Society<br>IOC Road, Chandkheda, Ahmedabad</div>
+          <a href="https://maps.google.com/?q=Kamlesh+Jewellers+Chandkheda+Ahmedabad" target="_blank" class="btn btn-gold" style="margin-top:.5rem;">Get Directions</a>
+        </div>
+        <div style="margin-top:1.5rem;padding:1.5rem;border:1px solid var(--border);background:rgba(255,255,255,.02);">
+          <div style="font-family:'Tenor Sans',sans-serif;font-size:.55rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:.8rem;">Why visit us?</div>
+          <div style="display:flex;flex-direction:column;gap:.6rem;">
+            <div style="font-size:.82rem;font-weight:300;color:var(--muted);">✦ &nbsp;Fixed transparent rates – no hidden charges</div>
+            <div style="font-size:.82rem;font-weight:300;color:var(--muted);">✦ &nbsp;91.6 BIS Hallmark certified gold</div>
+            <div style="font-size:.82rem;font-weight:300;color:var(--muted);">✦ &nbsp;Old gold buyback at best rates</div>
+            <div style="font-size:.82rem;font-weight:300;color:var(--muted);">✦ &nbsp;Air-conditioned showroom with parking</div>
+            <div style="font-size:.82rem;font-weight:300;color:var(--muted);">✦ &nbsp;Online payment accepted</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Kamlesh Jewellers</div>
+  <div class="footer-sub">Est. 1988 · Chandkheda, Ahmedabad · 91.6 BIS Hallmark Gold</div>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#gallery">Collections</a>
+    <a href="#testimonials">Reviews</a>
+    <a href="#contact">Contact</a>
+    <a href="https://www.instagram.com/kamlesh_jewellers/" target="_blank">Instagram</a>
+  </div>
+  <div class="footer-copy">© 2025 Kamlesh Jewellers · Shop D-75, IOC Road, Chandkheda · 093751 66133</div>
+</footer>
+
+<script>
+// ── CURSOR
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX - 4 + 'px';
+  cursor.style.top  = e.clientY - 4 + 'px';
+  ring.style.left   = e.clientX - 18 + 'px';
+  ring.style.top    = e.clientY - 18 + 'px';
+});
+document.querySelectorAll('a,button').forEach(el => {
+  el.addEventListener('mouseenter', () => { cursor.style.transform = 'scale(2.5)'; ring.style.transform = 'scale(1.5)'; });
+  el.addEventListener('mouseleave', () => { cursor.style.transform = 'scale(1)'; ring.style.transform = 'scale(1)'; });
+});
+
+// ── NAV
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 60));
+
+// ── REVEAL
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ── REVIEWS SLIDER
+const track = document.getElementById('reviewsTrack');
+const cards = track.querySelectorAll('.review-card');
+let current = 0;
+const visible = () => window.innerWidth < 900 ? 1 : 3;
+const maxSlide = () => Math.max(0, cards.length - visible());
+
+function goTo(idx) {
+  current = Math.max(0, Math.min(idx, maxSlide()));
+  const cardW = cards[0].offsetWidth + 24; // gap
+  track.style.transform = `translateX(-${current * cardW}px)`;
+}
+
+document.getElementById('nextBtn').addEventListener('click', () => goTo(current + 1));
+document.getElementById('prevBtn').addEventListener('click', () => goTo(current - 1));
+
+// Auto slide
+setInterval(() => goTo(current >= maxSlide() ? 0 : current + 1), 5000);
+</script>
+</body>
+</html>
